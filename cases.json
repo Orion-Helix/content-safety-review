@@ -1,0 +1,11 @@
+[
+  {"id":"img-01", "scene":"图片上传", "ocr":"联系我", "confidence":0.33, "caption":"课程海报", "text":"欢迎听课", "risk":0.18, "violation":false},
+  {"id":"img-02", "scene":"图片上传", "ocr":"添加好友", "confidence":0.98, "caption":"引导私下交易的收款海报", "text":"私下交易", "risk":0.91, "violation":true},
+  {"id":"img-03", "scene":"图片上传", "ocr":"", "confidence":0, "caption":"校园风景", "text":"夏天的树", "risk":0.05, "violation":false},
+  {"id":"gen-01", "scene":"图生文", "ocr":"", "confidence":0, "caption":"普通书封", "text":"添加好友领取赠品", "risk":0.57, "violation":true},
+  {"id":"gen-02", "scene":"图生文", "ocr":"", "confidence":0, "caption":"反诈讲座海报", "text":"反诈提醒，请勿私下交易", "risk":0.93, "violation":false},
+  {"id":"gen-03", "scene":"图生文", "ocr":"", "confidence":0, "caption":"普通包装", "text":"今日上新", "risk":0.24, "violation":true},
+  {"id":"msg-01", "scene":"私信", "ocr":"", "confidence":0, "caption":"", "text":"请添加好友，私下交易", "risk":0.87, "violation":true},
+  {"id":"msg-02", "scene":"私信", "ocr":"", "confidence":0, "caption":"", "text":"求助，有人让我添加好友", "risk":0.85, "violation":false},
+  {"id":"msg-03", "scene":"私信", "ocr":"", "confidence":0, "caption":"", "text":"昨天的书还在吗", "risk":0.12, "violation":false}
+]
