@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>图文审核 · 证据与回测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172f39;font:14px/1.6 system-ui,"PingFang SC",sans-serif}button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}button{border:0;background:none}button:hover{background:#e5f2ef}button:focus-visible{outline:2px solid #068776}
+header{background:#102d37;color:white}header>div,main{max-width:1360px;padding:0 4.3%;margin:auto}header>div,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{height:68px}header b{font-size:17px;letter-spacing:.6px}header b:before{content:'◈';color:#66d6bf;font-size:23px;margin-right:10px;vertical-align:-2px}
+nav{height:100%;display:flex}nav button{color:#c4ced4;border-bottom:3px solid transparent;margin:0 8px;padding:0 10px}nav button:hover{background:#1d424c}nav .active{border-color:#5ce0bc;color:white;font-weight:600}
+h1{font-size:25px;margin:0 0 6px;letter-spacing:-.5px}h2{font-size:16px;margin:0 0 10px}
+.top{padding:27px 0 21px}.muted,small{color:#5e7380;font-size:12px}
+label,.tag{color:#4d6873;font-weight:500;font-size:12px}code{font:12px ui-monospace,monospace;color:#4f6672}
+.layout{display:grid;grid-template-columns:235px minmax(0,1.3fr) minmax(290px,1fr);gap:16px;align-items:start}
+.panel{border:1px solid #dde4e6;border-radius:12px;background:white;padding:20px;min-width:0}
+.stack{display:grid;gap:16px;min-width:0}hr{border:0;border-top:1px solid #e6eaed;margin:17px 0}p{margin:6px 0;overflow-wrap:anywhere}
+#items{max-height:630px;overflow:auto}.entry{display:block;text-align:left;width:100%;padding:13px 12px;border-radius:7px}
+.entry.active{background:#e6f5f0;box-shadow:inset 3px 0 #0a8775}.entry b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0 0}
+select,textarea{padding:7px 10px;border:1px solid #d7e0e4;background:white;border-radius:7px;max-width:100%}
+textarea{width:100%;resize:vertical;margin:10px 0 5px}.badge{display:inline-block;font:bold 12px/1.6 system-ui;white-space:nowrap;border-radius:5px;padding:3px 8px}
+.allow{background:#ddf5eb;color:#12614a}.review{background:#fff1db;color:#95540e}.block{background:#ffe5e5;color:#a63143}
+.preview{display:flex;align-items:center;justify-content:center;min-height:195px;background:#f1f4f6;border-radius:8px;overflow:hidden;margin:16px 0}
+img{display:block;max-width:100%;max-height:330px}.trace{padding:9px 12px;background:#f6f8f9;margin:7px 0;border-left:3px solid #678592;border-radius:3px}
+.trace strong{font-size:13px}.bar{height:7px;background:#e6ecee;border-radius:5px;position:relative;margin:5px 0 15px}
+.bar i{height:100%;display:block;background:#138777;border-radius:4px}.bar em{position:absolute;top:-3px;height:13px;border-left:2px solid #173c4a}
+.primary{background:#0b7566;color:white;border-radius:7px;padding:9px 14px}.primary:hover{background:#065b50}
+.table{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;text-align:right}td,th{padding:11px 15px;border-bottom:1px solid #e6ebed;font-variant-numeric:tabular-nums}
+th{background:#f4f7f8;color:#486370;font-size:12px}td:first-child,th:first-child{text-align:left}tr.full{color:#076858;font-weight:700;background:#eaf8f3}
+footer{color:#647783;font-size:12px;margin:22px 0 30px}.empty{padding:25px 10px}
+@media(max-width:1000px){.layout{grid-template-columns:205px minmax(0,1fr)}#right{grid-column:2}#left{grid-row:span 2}}
+@media(max-width:700px){.layout{display:block}.layout>*{margin-bottom:12px}header b{font-size:15px}nav button{padding:0 5px;margin:0 3px}.top{display:block}.top .muted{display:block;margin-top:8px}#items{display:flex;overflow:auto}.entry{width:168px;flex-shrink:0}.panel{padding:15px}.flex{flex-wrap:wrap}h1{font-size:22px}}
+</style>
+<header><div><b>图文审核</b><nav><button id="queue" class="active">审核队列</button><button id="eval">策略回测</button></nav></div></header>
+<main><section id="caseview">
+<div class="top flex"><div><h1>逐条核对审核依据</h1><div id="totals"></div></div><div class="muted" id="meta"></div></div>
+<div class="layout"><aside class="panel" id="left"><div class="flex"><b>样本</b><select id="filter" aria-label="按处置筛选"><option value="">全部</option><option value="review">复核</option><option value="block">拦截</option><option value="allow">放行</option></select></div><hr><div id="items"></div></aside>
+<div class="stack" id="center"></div><div class="stack" id="right"></div></div>
+</section>
+<section id="metrics" hidden></section>
+<footer>离线报告 · 内容及缩略图保存在本文件中。复核建议仅供实验，分享前请核对数据权限。</footer>
+</main>
+<script type="application/json" id="data">/*DATA*/null</script>
+<script>
+const $=id=>document.getElementById(id), {rows,bench,thresholds}=JSON.parse($("data").textContent)
+const names={allow:"放行",block:"拦截",review:"复核"},head={matrix:"矩阵图形",card:"卡片轮廓",seal:"圆形印记",stripes:"密集条纹"}
+const e=x=>String(x??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;")
+const badge=a=>'<span class="badge '+a+'">'+names[a]+'</span>',pct=n=>n==null?"—":(n*100).toFixed(1)+"%"
+const txt=r=>r.ocr.map(x=>x.text).join(" ")||r.title||r.text||r.uid
+const panel=(title,s)=>'<article class="panel"><h2>'+title+'</h2>'+s+'</article>'
+const pair=(l,r)=>'<div class="flex"><span>'+l+'</span><span>'+r+'</span></div>'
+$("totals").innerHTML=Object.keys(names).map(a=>badge(a)+" "+rows.filter(r=>r.action===a).length).join("　")
+$("meta").textContent=rows.length+" 张图片　/　"+rows[0].engine+" OCR　/　语义 "+rows[0].semantic+"　/　策略 "+rows[0].policy
+function show(i){
+ const r=rows[i],info=[r.title,r.text].filter(Boolean).map(e).join(" · ")
+ document.querySelectorAll(".entry").forEach(x=>x.classList.toggle("active",+x.dataset.i===i))
+ $("center").innerHTML=panel(pair(e(r.uid),badge(r.action)),
+ (info?'<p>'+info+'</p>':'')+'<div class="preview">'+(r.preview?'<img alt="待审样本" src="data:image/jpeg;base64,'+r.preview+'">':'图片解码失败')+'</div>'+
+ '<b>图片文字</b>'+ (r.ocr.map(l=>pair(e(l.text),'<code>'+pct(l.confidence)+'</code>')).join("")||'<p class="muted">未识别到文字</p>')+
+ (r.caption?'<hr><b>视觉描述</b><p>'+e(r.caption)+'</p>':'')+(r.explanation?'<hr><b>语义判断 · '+e(r.judgement)+'</b><p>'+e(r.explanation)+'</p><small>纠错示例 '+e(r.examples.join(", ")||"无")+'</small>':''))+
+ panel("相似图片",'<code>pHash　'+e(r.phash||"—")+'</code><p class="muted">汉明距离 ≤ 6 的候选仅供核对，独立审核每张图。</p>'+
+ (r.near.map(n=>pair(e(n.uid),"距离 "+n.hamming+" · 余弦 "+n.cosine)).join("")||"未发现候选"))
+ $("right").innerHTML=panel("处置依据",'<p>'+e(r.reason)+'</p>'+r.failures.map(e).join(" ")+r.rules.map(x=>'<div class="trace"><strong>'+e(x.id)+"　"+e(x.family)+'</strong><br>'+e(x.match)+'　<small>'+e(x.source)+(x.source.startsWith("ocr:")?" · "+pct(x.confidence):"")+'</small></div>').join(""))+
+ panel("视觉线索",Object.entries(r.scores).map(([k,v])=>pair(e(head[k]||k),'<code>'+pct(v)+" / "+pct(thresholds[k])+'</code>')+'<div class="bar"><i style="width:'+pct(v)+'"></i><em style="left:'+pct(thresholds[k])+'"></em></div>').join("")+'<small>分数 / 复核阈值 · 仅用于合成图形实验</small>')+
+ panel("人工复核",'<select id="label" aria-label="人工结论"><option value="allow">放行</option><option value="review">复核</option><option value="block">拦截</option></select><textarea id="reason" placeholder="填写纠错理由" rows="2"></textarea><button class="primary" id="save">导出纠错示例</button><p id="msg" role="status" class="muted"></p>')
+ $("label").value=r.action
+ $("save").onclick=()=>{
+  const reason=$("reason").value.trim(), text=[r.title,r.text,r.caption,...r.ocr.map(l=>l.text)].join(" ").trim().slice(0,1200)
+  if(!reason||!text||!r.group){$("msg").textContent="需要可用的文本证据、分组和纠错理由。";return}
+  const datum={uid:r.uid,group:r.group,text,action:$("label").value,reason:reason.slice(0,240)}
+  const url=URL.createObjectURL(new Blob([JSON.stringify(datum)+"\n"],{type:"application/x-ndjson"}))
+  const a=document.createElement("a");a.href=url;a.download="feedback-"+r.uid+".jsonl";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  $("msg").textContent="已导出，可通过 --feedback 加载。"
+ }
+}
+function list(){
+ $("items").replaceChildren();let first=-1
+ rows.forEach((r,i)=>{if($("filter").value&&r.action!==$("filter").value)return
+ if(first<0)first=i; const b=document.createElement("button");b.className="entry";b.dataset.i=i
+ b.innerHTML=pair('<code>'+e(r.uid)+'</code>',badge(r.action))+'<b>'+e(txt(r))+'</b>';b.onclick=()=>show(i);$("items").append(b)})
+ if(first>=0)show(first);else{$("items").textContent="暂无对应样本";$("center").replaceChildren();$("right").replaceChildren()}
+}
+const labels={naive:"直接匹配基线",no_context:"去掉语境",trust_ocr:"信任全部 OCR",no_visual:"去掉视觉",full:"完整策略"}
+function table(entries){
+ return '<div class="table"><table><tr><th>配置</th><th>样本</th><th>误拦 / 正常</th><th>漏放 / 违规</th><th>复核</th><th>自动处理率</th></tr>'+entries.map(([k,v])=>'<tr class="'+(k==="full"?"full":"")+'"><td>'+e(labels[k]||k)+'</td><td>'+v.n+'</td><td>'+v.false_blocks+" / "+v.negative+'</td><td>'+v.misses+" / "+v.positive+'</td><td>'+v.reviews+" ("+pct(v.review_rate)+')</td><td>'+pct(v.auto_coverage)+'</td></tr>').join("")+'</table></div>'
+}
+$("metrics").innerHTML='<div class="top"><h1>合成挑战集 · 策略回测</h1>固定的 '+bench.variants.full.n+' 条信号回放，独立于本次图片队列。复核单独计数，未假设人工结论。</div><div class="stack">'+panel("逐项消融",table(Object.entries(bench.variants))+'<p>仍漏放的样本　'+e(bench.misses.join(" · "))+'</p>')+panel("OCR 置信度阈值",table(bench.sweep.map(v=>[pct(v.threshold),v])))+panel("分场景结果",table(Object.entries(bench.scenes)))+'</div>'
+function tab(metrics){$("caseview").hidden=metrics;$("metrics").hidden=!metrics;$("eval").classList.toggle("active",metrics);$("queue").classList.toggle("active",!metrics)}
+$("queue").onclick=()=>tab(false);$("eval").onclick=()=>tab(true);$("filter").onchange=list;list()
+</script></html>

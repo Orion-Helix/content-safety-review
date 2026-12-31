@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env*
+local/
+runs/
+*.onnx
+*.npz
+*.jsonl
+*.zip
+*.log
+.ruff_cache/

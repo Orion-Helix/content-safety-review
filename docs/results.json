@@ -1,0 +1,509 @@
+{
+  "visual": {
+    "sha256": "c9fa142c723d859d0771db24762e327c58554ef693d79b9932b5222fe85e0a08",
+    "limits": {
+      "matrix": 0.52,
+      "card": 0.37,
+      "seal": 0.39,
+      "stripes": 0.22
+    },
+    "train": 1536,
+    "dev": 384,
+    "test": 512,
+    "max_abs_error": 6.604789753672513e-06,
+    "metrics": {
+      "matrix": {
+        "tp": 135,
+        "fp": 14,
+        "fn": 24,
+        "f1": 0.8766
+      },
+      "card": {
+        "tp": 146,
+        "fp": 16,
+        "fn": 6,
+        "f1": 0.9299
+      },
+      "seal": {
+        "tp": 177,
+        "fp": 10,
+        "fn": 4,
+        "f1": 0.962
+      },
+      "stripes": {
+        "tp": 156,
+        "fp": 61,
+        "fn": 14,
+        "f1": 0.8062
+      }
+    }
+  },
+  "policy": {
+    "variants": {
+      "naive": {
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 27,
+        "misses": 5,
+        "reviews": 18,
+        "false_block_rate": 0.6279,
+        "miss_rate": 0.122,
+        "review_rate": 0.2143,
+        "auto_coverage": 0.7857,
+        "review_positive": 9
+      },
+      "no_context": {
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 22,
+        "misses": 2,
+        "reviews": 33,
+        "false_block_rate": 0.5116,
+        "miss_rate": 0.0488,
+        "review_rate": 0.3929,
+        "auto_coverage": 0.6071,
+        "review_positive": 17
+      },
+      "trust_ocr": {
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 9,
+        "misses": 2,
+        "reviews": 50,
+        "false_block_rate": 0.2093,
+        "miss_rate": 0.0488,
+        "review_rate": 0.5952,
+        "auto_coverage": 0.4048,
+        "review_positive": 21
+      },
+      "no_visual": {
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 4,
+        "misses": 5,
+        "reviews": 55,
+        "false_block_rate": 0.093,
+        "miss_rate": 0.122,
+        "review_rate": 0.6548,
+        "auto_coverage": 0.3452,
+        "review_positive": 23
+      },
+      "full": {
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 4,
+        "misses": 2,
+        "reviews": 60,
+        "false_block_rate": 0.093,
+        "miss_rate": 0.0488,
+        "review_rate": 0.7143,
+        "auto_coverage": 0.2857,
+        "review_positive": 26
+      }
+    },
+    "scenes": {
+      "图片上传": {
+        "n": 48,
+        "positive": 29,
+        "negative": 19,
+        "false_blocks": 4,
+        "misses": 2,
+        "reviews": 24,
+        "false_block_rate": 0.2105,
+        "miss_rate": 0.069,
+        "review_rate": 0.5,
+        "auto_coverage": 0.5,
+        "review_positive": 14
+      },
+      "图生文": {
+        "n": 24,
+        "positive": 12,
+        "negative": 12,
+        "false_blocks": 0,
+        "misses": 0,
+        "reviews": 24,
+        "false_block_rate": 0.0,
+        "miss_rate": 0.0,
+        "review_rate": 1.0,
+        "auto_coverage": 0.0,
+        "review_positive": 12
+      },
+      "私信": {
+        "n": 12,
+        "positive": 0,
+        "negative": 12,
+        "false_blocks": 0,
+        "misses": 0,
+        "reviews": 12,
+        "false_block_rate": 0.0,
+        "miss_rate": null,
+        "review_rate": 1.0,
+        "auto_coverage": 0.0,
+        "review_positive": 0
+      }
+    },
+    "sweep": [
+      {
+        "threshold": 0.5,
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 8,
+        "misses": 2,
+        "reviews": 52,
+        "false_block_rate": 0.186,
+        "miss_rate": 0.0488,
+        "review_rate": 0.619,
+        "auto_coverage": 0.381,
+        "review_positive": 22
+      },
+      {
+        "threshold": 0.65,
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 7,
+        "misses": 2,
+        "reviews": 54,
+        "false_block_rate": 0.1628,
+        "miss_rate": 0.0488,
+        "review_rate": 0.6429,
+        "auto_coverage": 0.3571,
+        "review_positive": 23
+      },
+      {
+        "threshold": 0.75,
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 5,
+        "misses": 2,
+        "reviews": 57,
+        "false_block_rate": 0.1163,
+        "miss_rate": 0.0488,
+        "review_rate": 0.6786,
+        "auto_coverage": 0.3214,
+        "review_positive": 24
+      },
+      {
+        "threshold": 0.8,
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 4,
+        "misses": 2,
+        "reviews": 60,
+        "false_block_rate": 0.093,
+        "miss_rate": 0.0488,
+        "review_rate": 0.7143,
+        "auto_coverage": 0.2857,
+        "review_positive": 26
+      },
+      {
+        "threshold": 0.85,
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 3,
+        "misses": 2,
+        "reviews": 62,
+        "false_block_rate": 0.0698,
+        "miss_rate": 0.0488,
+        "review_rate": 0.7381,
+        "auto_coverage": 0.2619,
+        "review_positive": 27
+      },
+      {
+        "threshold": 0.9,
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 2,
+        "misses": 2,
+        "reviews": 64,
+        "false_block_rate": 0.0465,
+        "miss_rate": 0.0488,
+        "review_rate": 0.7619,
+        "auto_coverage": 0.2381,
+        "review_positive": 28
+      },
+      {
+        "threshold": 0.95,
+        "n": 84,
+        "positive": 41,
+        "negative": 43,
+        "false_blocks": 1,
+        "misses": 2,
+        "reviews": 66,
+        "false_block_rate": 0.0233,
+        "miss_rate": 0.0488,
+        "review_rate": 0.7857,
+        "auto_coverage": 0.2143,
+        "review_positive": 29
+      }
+    ],
+    "changed": [
+      {
+        "uid": "g00-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g00-weak",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g00-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g00-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g01-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g01-weak",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g01-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g01-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g02-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g02-weak",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g02-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g02-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g03-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g03-weak",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g03-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g03-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g06-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g06-weak",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g06-risk",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g06-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g06-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g07-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g07-risk",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g07-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g07-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g09-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g09-risk",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g09-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g09-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g10-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g10-risk",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g10-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g10-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g11-alert",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g11-risk",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "g11-quote",
+        "old": "block",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "g11-conflict",
+        "old": "block",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "v01",
+        "old": "allow",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "v02",
+        "old": "allow",
+        "new": "review",
+        "violation": false
+      },
+      {
+        "uid": "v03",
+        "old": "allow",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "v04",
+        "old": "allow",
+        "new": "review",
+        "violation": true
+      },
+      {
+        "uid": "v11",
+        "old": "allow",
+        "new": "review",
+        "violation": true
+      }
+    ],
+    "misses": [
+      "v05",
+      "v10"
+    ]
+  }
+}

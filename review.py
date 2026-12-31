@@ -41,7 +41,7 @@ def decide(s, contextual=True):
     details = [name for name, value in (("正文", text), ("图像描述", caption))
                if PROMOTION.search(value)]
     if contextual:
-        warning = any(CONTEXT.search(x) for x in (text, caption))
+        warning = any(CONTEXT.search(x) for x in (text, caption, ocr))
         if warning and (details or hit or s.risk >= low):
             return "复核", "提醒或求助语境"
         if hit and s.confidence < 0.8 and not details:
